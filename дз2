@@ -1,0 +1,279 @@
+# --- Задача 1: строки и подсчёт символов ---
+
+lines = []
+for i in range(6):
+    text = input("Введите строку: ")
+    lines.append(text)
+
+# считаем символы без пробелов
+total = 0
+for s in lines:
+    total += len(s.replace(" ", ""))
+print("Всего символов без пробелов:", total)
+
+# строка с минимальным количеством символов (тоже без пробелов)
+minimal = lines[0]
+for s in lines:
+    if len(s.replace(" ", "")) < len(minimal.replace(" ", "")):
+        minimal = s
+print("Самая короткая строка:", minimal)
+
+# все строки в обратном порядке с длиной
+print("\nСтроки в обратном порядке:")
+for s in reversed(lines):
+    print(f'"{s}" — {len(s)} символов')
+2. Калькулятор
+
+python
+# --- Задача 2: калькулятор с циклом ---
+
+count = 0  # сколько операций сделано
+
+while count < 5:
+    a = float(input("Первое число: "))
+    op = input("Операция (+, -, *, /): ")
+    b = float(input("Второе число: "))
+
+    if op == "+":
+        print("Результат:", a + b)
+    elif op == "-":
+        print("Результат:", a - b)
+    elif op == "*":
+        print("Результат:", a * b)
+    elif op == "/":
+        if b == 0:
+            print("Ошибка: на ноль делить нельзя!")
+        else:
+            print("Результат:", a / b)
+    else:
+        print("Неизвестная операция")
+
+    count += 1
+
+    answer = input("Продолжить? (да/нет): ")
+    if answer == "нет":
+        break
+
+print("Пока!")
+3. Склад
+
+python
+# --- Задача 3: Склад (словарь + кортежи) ---
+
+warehouse = {}  # {название: (количество, цена)}
+
+def add_item():
+    name = input("Название товара: ")
+    qty = int(input("Количество: "))
+    price = float(input("Цена: "))
+    if name in warehouse:  # товар уже есть — увеличиваем количество
+        old_qty, old_price = warehouse[name]
+        warehouse[name] = (old_qty + qty, price)
+    else:
+        warehouse[name] = (qty, price)
+
+def remove_item():
+    name = input("Какой товар удалить: ")
+    if name in warehouse:
+        del warehouse[name]
+    else:
+        print("Такого товара нет")
+
+def change_price():
+    name = input("Название товара: ")
+    if name in warehouse:
+        qty, _ = warehouse[name]
+        new_price = float(input("Новая цена: "))
+        warehouse[name] = (qty, new_price)
+    else:
+        print("Такого товара нет")
+
+def total_cost():
+    total = 0
+    for qty, price in warehouse.values():
+        total += qty * price
+    print("Общая стоимость склада:", total)
+
+def low_stock():
+    limit = int(input("Показать товары, которых меньше чем... : "))
+    for name, (qty, price) in warehouse.items():
+        if qty < limit:
+            print(f"{name}: {qty} шт.")
+
+# меню
+while True:
+    print("\n1 - добавить, 2 - удалить, 3 - изменить цену,")
+    print("4 - общая стоимость, 5 - мало товара, 0 - выход")
+    choice = input("Выберите действие: ")
+    if choice == "1":
+        add_item()
+    elif choice == "2":
+        remove_item()
+    elif choice == "3":
+        change_price()
+    elif choice == "4":
+        total_cost()
+    elif choice == "5":
+        low_stock()
+    elif choice == "0":
+        break
+4. Три списка без множеств
+
+python
+# --- Задача 4: сравнение списков без set ---
+
+def compare_lists(list1, list2):
+    common = []      # есть в обоих
+    only_first = []  # только в первом
+    only_second = [] # только во втором
+
+    for s in list1:
+        # если есть во втором и ещё не добавляли в общие
+        if s in list2 and s not in common:
+            common.append(s)
+        elif s not in list2 and s not in only_first:
+            only_first.append(s)
+
+    for s in list2:
+        if s not in list1 and s not in only_second:
+            only_second.append(s)
+
+    return common, only_first, only_second
+
+
+list1 = ["apple", "banana", "cherry", "cherry", "apple"]
+list2 = ["banana", "date", "cherry", "elderberry"]
+
+common, first, second = compare_lists(list1, list2)
+print("Общие:", common)
+print("Только в первом:", first)
+print("Только во втором:", second)
+6. Задача 1: Текстовый квест «Подземелье»
+
+python
+# --- Квест "Подземелье" ---
+
+import random
+
+health = 80
+gold = 0
+steps = 0
+
+print("Добро пожаловать в подземелье!")
+print(f"Здоровье: {health}, Золото: {gold}")
+
+while health > 0 and gold < 100:
+    print("\nВыберите действие:")
+    print("1 - Открыть сундук")
+    print("2 - Атаковать монстра")
+    print("3 - Отдохнуть")
+    choice = input("> ")
+    steps += 1
+
+    if choice == "1":
+        gold += random.randint(5, 30)          # сундук даёт золото
+        print(f"В сундуке золото! Теперь его: {gold}")
+    elif choice == "2":
+        gold += random.randint(10, 40)         # монстра можно ограбить
+        health -= random.randint(5, 25)        # но он бьёт в ответ
+        print(f"Бой окончен. Здоровье: {health}, Золото: {gold}")
+    elif choice == "3":
+        health += random.randint(5, 20)        # отдых восстанавливает силы
+        print(f"Вы отдохнули. Здоровье: {health}")
+    else:
+        print("Нет такого действия")
+
+# итоги
+if gold >= 100:
+    print(f"\nПОБЕДА! Вы собрали {gold} золота за {steps} шагов.")
+else:
+    print(f"\nПОРАЖЕНИЕ... Здоровье кончилось. Шагов сделано: {steps}")
+6. Задача 2: «Виселица»
+
+python
+# --- Игра "Виселица" ---
+
+import random
+
+words = ["python", "computer", "game", "hangman", "school"]
+word = random.choice(words)  # загаданное слово
+guessed = []                 # угаданные буквы
+used = []                    # все использованные буквы
+tries = 6                    # попыток
+
+while tries > 0:
+    # собираем состояние слова: угаданные буквы или "_"
+    shown = ""
+    for letter in word:
+        if letter in guessed:
+            shown += letter
+        else:
+            shown += "_"
+    print("\nСлово:", " ".join(shown))
+    print("Осталось попыток:", tries)
+    print("Использованные буквы:", used)
+
+    if shown == word:  # слово полностью угадано
+        print("Победа! Слово:", word)
+        break
+
+    letter = input("Введите букву: ")
+
+    if letter in used:
+        print("Эта буква уже была!")
+        continue
+
+    used.append(letter)
+    if letter in word:
+        guessed.append(letter)
+        print("Есть такая буква!")
+    else:
+        tries -= 1
+        print("Такой буквы нет")
+
+if tries == 0:
+    print("\nПопытки кончились. Вы проиграли. Слово было:", word)
+7. Дневник расходов
+
+python
+# --- Дневник расходов ---
+
+expenses = {}  # {категория: сумма}
+
+print("Вводите расходы в формате: категория сумма")
+print("Например: еда 500")
+print("Для завершения введите: стоп")
+
+while True:
+    text = input("> ")
+    if text == "стоп":
+        break
+
+    parts = text.split()
+    if len(parts) != 2:
+        print("Неправильный формат, попробуйте ещё раз")
+        continue
+
+    category = parts[0]
+    amount = float(parts[1])
+
+    if category in expenses:
+        expenses[category] += amount  # категория уже была
+    else:
+        expenses[category] = amount
+
+# вывод результатов
+total = sum(expenses.values())
+print("\n--- ИТОГИ ---")
+print("Общая сумма расходов:", total)
+
+for category, amount in expenses.items():
+    print(f"{category}: {amount}")
+
+# категория с максимумом
+max_category = max(expenses, key=expenses.get)
+print("Больше всего потрачено на:", max_category)
+
+# средний расход по категориям
+average = total / len(expenses)
+print("Средний расход по категории:", average)
